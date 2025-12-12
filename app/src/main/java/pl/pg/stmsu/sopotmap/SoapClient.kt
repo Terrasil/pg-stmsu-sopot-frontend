@@ -17,7 +17,7 @@ object SoapClient {
         return SoapSerializationEnvelope(SoapEnvelope.VER11).apply {
             dotNet = false
             implicitTypes = true
-            setAddAdornments(false)
+            isAddAdornments = false
             setOutputSoapObject(body)
         }
     }
@@ -44,8 +44,6 @@ object SoapClient {
 
     fun getCoordinates(x: String, y: String): Coords {
         val req = SoapObject(NAMESPACE, "getCoordinatesRequest")
-        Log.d("SOAP", "X:\n${x}")
-        Log.d("SOAP", "Y:\n${y}")
         addNsString(req, "x", x)
         addNsString(req, "y", y)
 
@@ -87,9 +85,7 @@ object SoapClient {
         Log.d("SOAP", "REQUEST:\n${http.requestDump}")
         Log.d("SOAP", "RESPONSE:\n${http.responseDump}")
 
-        val response = env.response
-
-        return when (response) {
+        return when (val response = env.response) {
             is SoapObject -> response.getPrimitiveProperty("imageBase64").toString()
             is SoapPrimitive -> response.toString()
             else -> throw IllegalStateException("Unexpected SOAP response type: $response")

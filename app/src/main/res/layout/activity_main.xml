@@ -36,43 +36,85 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"/>
     </LinearLayout>
-<LinearLayout
-    android:id="@+id/manualPanel"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="12dp"
-    android:gravity="center_horizontal"
-    android:layout_alignParentBottom="true">
+	<LinearLayout
+		android:id="@+id/manualPanel"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		android:padding="12dp"
+		android:gravity="center_horizontal"
+		android:layout_alignParentBottom="true">
 
-    <EditText
-        android:id="@+id/inputLat"
-        android:hint="Lat"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:inputType="text" />
+		<LinearLayout
+			android:id="@+id/panelPoint"
+			android:orientation="vertical"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content">
 
-    <EditText
-        android:id="@+id/inputLon"
-        android:hint="Long"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:inputType="text" />
+			<EditText
+				android:id="@+id/inputLat1"
+				android:hint="Lat"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"/>
 
-    <Button
-        android:id="@+id/btnFetch"
-        android:layout_marginTop="10dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Pobierz" />
+			<EditText
+				android:id="@+id/inputLon1"
+				android:hint="Long"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"/>
 
-    <TextView
-        android:id="@+id/manualResult"
-        android:layout_marginTop="12dp"
-        android:textSize="14sp"
-        android:textColor="#000"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+		</LinearLayout>
 
+		<LinearLayout
+			android:id="@+id/panelRect"
+			android:orientation="vertical"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content">
+
+			<EditText
+				android:id="@+id/inputLatA"
+				android:hint="Lat1"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"/>
+
+			<EditText
+				android:id="@+id/inputLonA"
+				android:hint="Long1"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"/>
+
+			<EditText
+				android:id="@+id/inputLatB"
+				android:hint="Lat2"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"/>
+
+			<EditText
+				android:id="@+id/inputLonB"
+				android:hint="Long2"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"/>
+		</LinearLayout>
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_gravity="bottom"
+			android:gravity="center"
+			android:orientation="horizontal"
+			android:paddingTop="10dp">
+
+			<Button
+				android:id="@+id/btnFetch"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="Aktualizuj"
+				android:layout_marginEnd="16dp"/>
+
+			<Button
+				android:id="@+id/btnPreviewRectangleFull"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="Preview"/>
+		</LinearLayout>
 	</LinearLayout>
 </RelativeLayout>
